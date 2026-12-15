@@ -1,0 +1,2051 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "grailed.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/grailed.FacetCount"
+          },
+          "type": "array"
+        },
+        "category_paths": {
+          "items": {
+            "$ref": "#/definitions/grailed.FacetCount"
+          },
+          "type": "array"
+        },
+        "colors": {
+          "items": {
+            "$ref": "#/definitions/grailed.FacetCount"
+          },
+          "type": "array"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/definitions/grailed.FacetCount"
+          },
+          "type": "array"
+        },
+        "departments": {
+          "items": {
+            "$ref": "#/definitions/grailed.FacetCount"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-categories.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "sizes": {
+          "items": {
+            "$ref": "#/definitions/grailed.FacetCount"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.CollectionListing": {
+      "properties": {
+        "buy_now": {
+          "type": "boolean"
+        },
+        "category_path": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "cover_photo_url": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "department": {
+          "type": "string"
+        },
+        "designers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-collection.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "follower_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "make_offer": {
+          "type": "boolean"
+        },
+        "price": {
+          "type": "number"
+        },
+        "seller_id": {
+          "type": "integer"
+        },
+        "seller_rating": {
+          "type": "number"
+        },
+        "size": {
+          "type": "string"
+        },
+        "sold": {
+          "type": "boolean"
+        },
+        "sold_price": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.CollectionResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "external_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-collection.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "last_refreshed_at": {
+          "type": "string"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/grailed.CollectionListing"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.CollectionSummary": {
+      "properties": {
+        "external_id": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-collections.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "last_refreshed_at": {
+          "type": "string"
+        },
+        "preview_photos": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "top_designers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.CollectionsResponse": {
+      "properties": {
+        "collections": {
+          "items": {
+            "$ref": "#/definitions/grailed.CollectionSummary"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-collections.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.Designer": {
+      "properties": {
+        "departments": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-designers.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "listings_count": {
+          "type": "integer"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.DesignersResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "designers": {
+          "items": {
+            "$ref": "#/definitions/grailed.Designer"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-designers.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "total_results": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.FacetCount": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.Listing": {
+      "properties": {
+        "bumped_at": {
+          "type": "string"
+        },
+        "buy_now": {
+          "type": "boolean"
+        },
+        "category": {
+          "type": "string"
+        },
+        "category_path": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "cover_photo_url": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "department": {
+          "type": "string"
+        },
+        "designers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-search.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "follower_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "string"
+        },
+        "make_offer": {
+          "type": "boolean"
+        },
+        "photo_count": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "seller": {
+          "$ref": "#/definitions/grailed.ListingSeller"
+        },
+        "size": {
+          "type": "string"
+        },
+        "sold": {
+          "type": "boolean"
+        },
+        "sold_at": {
+          "type": "string"
+        },
+        "sold_price": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.ListingDesigner": {
+      "properties": {
+        "departments": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.ListingResponse": {
+      "properties": {
+        "buy_now": {
+          "type": "boolean"
+        },
+        "category": {
+          "type": "string"
+        },
+        "category_path": {
+          "type": "string"
+        },
+        "collaboration": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "department": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "designers": {
+          "items": {
+            "$ref": "#/definitions/grailed.ListingDesigner"
+          },
+          "type": "array"
+        },
+        "dropped": {
+          "type": "boolean"
+        },
+        "exact_size": {
+          "type": "string"
+        },
+        "expired": {
+          "type": "boolean"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-listing.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "follower_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "make_offer": {
+          "type": "boolean"
+        },
+        "measurements": {
+          "items": {
+            "$ref": "#/definitions/grailed.Measurement"
+          },
+          "type": "array"
+        },
+        "photos": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pretty_size": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "price_updated_at": {
+          "type": "string"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "seller": {
+          "$ref": "#/definitions/grailed.SellerProfile"
+        },
+        "size": {
+          "type": "string"
+        },
+        "sold": {
+          "type": "boolean"
+        },
+        "sold_at": {
+          "type": "string"
+        },
+        "sold_price": {
+          "type": "number"
+        },
+        "sold_shipping_price": {
+          "type": "number"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "styles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "subcategory": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "traits": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.ListingSeller": {
+      "properties": {
+        "avatar_url": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "rating_average": {
+          "type": "number"
+        },
+        "rating_count": {
+          "type": "integer"
+        },
+        "total_bought_and_sold": {
+          "type": "integer"
+        },
+        "trusted_seller": {
+          "type": "boolean"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.Measurement": {
+      "properties": {
+        "department_mapping_id": {
+          "type": "integer"
+        },
+        "inches": {
+          "type": "number"
+        },
+        "measurement_type_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.SearchResponse": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "department": {
+          "type": "string"
+        },
+        "designer": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-search.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/grailed.Listing"
+          },
+          "type": "array"
+        },
+        "max_price": {
+          "type": "number"
+        },
+        "min_price": {
+          "type": "number"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "total_results": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.SellerProfile": {
+      "properties": {
+        "avatar_url": {
+          "type": "string"
+        },
+        "banned": {
+          "type": "boolean"
+        },
+        "confirmed": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-seller.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "follower_count": {
+          "type": "integer"
+        },
+        "following_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "listings_for_sale_count": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "string"
+        },
+        "quick_responder": {
+          "type": "boolean"
+        },
+        "rating_average": {
+          "type": "number"
+        },
+        "rating_count": {
+          "type": "integer"
+        },
+        "sold_count": {
+          "type": "integer"
+        },
+        "speedy_shipper": {
+          "type": "boolean"
+        },
+        "tag_list": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "total_bought_and_sold": {
+          "type": "integer"
+        },
+        "trusted_seller": {
+          "type": "boolean"
+        },
+        "username": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.SellerResponse": {
+      "properties": {
+        "active_listings_count": {
+          "type": "integer"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-seller.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/grailed.Listing"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "profile": {
+          "$ref": "#/definitions/grailed.SellerProfile"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.SellerReview": {
+      "properties": {
+        "created_at": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-seller-reviews.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "listing": {
+          "$ref": "#/definitions/grailed.SellerReviewListing"
+        },
+        "note": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.SellerReviewListing": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        },
+        "sold": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.SellerReviewsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-seller-reviews.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/grailed.SellerReview"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "user_id": {
+          "type": "integer"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.SimilarListingsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/grailed.Listing"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.SoldListingsResponse": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "department": {
+          "type": "string"
+        },
+        "designer": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-sold-listings.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/grailed.Listing"
+          },
+          "type": "array"
+        },
+        "max_price": {
+          "type": "number"
+        },
+        "min_price": {
+          "type": "number"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "total_results": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.SuggestResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-suggest.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/grailed.Suggestion"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.Suggestion": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/grailed-suggest.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "popularity": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "total_results": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/grailed.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.collectionResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/grailed.CollectionResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.collectionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/grailed.CollectionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.designersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/grailed.DesignersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.listingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/grailed.ListingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/grailed.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.sellerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/grailed.SellerResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.sellerReviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/grailed.SellerReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.similarListingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/grailed.SimilarListingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.soldListingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/grailed.SoldListingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "grailed.suggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/grailed.SuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/grailed/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Grailed's full facet taxonomy for the enum-like parameters grailed-search/grailed-sold-listings accept: department, category, category_path (a more granular subcategory slug), condition, color, and size, each with its own live listing count. department and condition are exhaustive closed sets (2 and 5 values respectively); category/category_path/color/size are the full, exhaustive value space as of the request. Designer is NOT included here (7,363 values, far too large for a facet-count response) -- see grailed-designers for that discovery endpoint.",
+        "operationId": "grailed-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/grailed.categoriesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Grailed's facet taxonomy",
+        "tags": [
+          "grailed"
+        ]
+      }
+    },
+    "/grailed/collection": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Grailed curated homepage collection's full listing set. id is the collection's numeric id, from grailed-collections' own collections[].id field. An unknown id returns a typed not-found error.",
+        "operationId": "grailed-collection",
+        "parameters": [
+          {
+            "description": "Collection id, from grailed-collections' own collections[].id field",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/grailed.collectionResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Grailed curated collection's listings",
+        "tags": [
+          "grailed"
+        ]
+      }
+    },
+    "/grailed/collections": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Grailed's own curated homepage merchandising collections (e.g. \"Trending: Apparel\", \"Dark Luxury\", \"Chromed Out\") -- editorial/trending shelves distinct from a plain search or facet browse. Each collection's numeric id is the value grailed-collection's own id parameter accepts.",
+        "operationId": "grailed-collections",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/grailed.collectionsResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Grailed's curated homepage collections",
+        "tags": [
+          "grailed"
+        ]
+      }
+    },
+    "/grailed/designers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of Grailed's full designer/brand taxonomy (7,363 designers as of 2026-09-09) -- the value space grailed-search/grailed-sold-listings' own designer parameter accepts (by name). q is an optional free-text filter (typo-tolerant, e.g. a partial name for typeahead-style lookup); an empty q lists the full taxonomy ordered by Grailed's own default ranking (most-listed designers first).",
+        "operationId": "grailed-designers",
+        "parameters": [
+          {
+            "description": "Free-text designer name filter",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "gucci"
+          },
+          {
+            "description": "One-based page number, defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Results per page, defaults to 24, maximum 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 24
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/grailed.designersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List or search Grailed's designer/brand taxonomy",
+        "tags": [
+          "grailed"
+        ]
+      }
+    },
+    "/grailed/listing": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns full listing-detail data for one Grailed listing: description, every photo, measurements, designers, and the seller's full profile -- richer than the flattened summary grailed-search/grailed-sold-listings return per listing. id is the listing's numeric id, from a search or sold-listings result's own listings[].id field.",
+        "operationId": "grailed-listing",
+        "parameters": [
+          {
+            "description": "Listing id, from a search or sold-listings result's own listings[].id field",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 105379689
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/grailed.listingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Grailed listing",
+        "tags": [
+          "grailed"
+        ]
+      }
+    },
+    "/grailed/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches or browses Grailed's (grailed.com) peer-to-peer resale marketplace for currently-active listings. q, designer, department, category, size, color, condition, min_price, and max_price are all optional and combine as an AND -- a free-text q can be combined with any of the facet filters in the same request, or every field can be omitted to browse the full active catalog by Grailed's own \"heat\" relevance ranking. designer accepts one of the values grailed-designers' own designers[].name field returns; department, category, size, and color accept values from grailed-categories' own departments[].value/categories[].value/sizes[].value/colors[].value fields. condition and sort are fixed, closed enums (listed below). Keyword search uses typo-tolerant relevance ranking, not a guaranteed exact match. A query with genuinely zero matches returns a well-formed empty result rather than an error.",
+        "operationId": "grailed-search",
+        "parameters": [
+          {
+            "description": "Free-text search query",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "gucci"
+          },
+          {
+            "description": "Designer/brand name filter, from grailed-designers' own designers[].name field",
+            "in": "query",
+            "name": "designer",
+            "type": "string",
+            "x-example": "Gucci"
+          },
+          {
+            "description": "Department filter",
+            "enum": [
+              "menswear",
+              "womenswear"
+            ],
+            "in": "query",
+            "name": "department",
+            "type": "string",
+            "x-example": "menswear"
+          },
+          {
+            "description": "Category facet filter, from grailed-categories' own categories[].value field",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "tops"
+          },
+          {
+            "description": "Size facet filter, from grailed-categories' own sizes[].value field",
+            "in": "query",
+            "name": "size",
+            "type": "string",
+            "x-example": "m"
+          },
+          {
+            "description": "Color facet filter, from grailed-categories' own colors[].value field",
+            "in": "query",
+            "name": "color",
+            "type": "string",
+            "x-example": "black"
+          },
+          {
+            "description": "Condition filter",
+            "enum": [
+              "is_new",
+              "is_gently_used",
+              "is_used",
+              "is_worn",
+              "is_not_specified"
+            ],
+            "in": "query",
+            "name": "condition",
+            "type": "string",
+            "x-example": "is_gently_used"
+          },
+          {
+            "description": "Minimum price (inclusive), in USD",
+            "in": "query",
+            "name": "min_price",
+            "type": "number",
+            "x-example": 50
+          },
+          {
+            "description": "Maximum price (inclusive), in USD",
+            "in": "query",
+            "name": "max_price",
+            "type": "number",
+            "x-example": 500
+          },
+          {
+            "description": "Sort order, defaults to heat",
+            "enum": [
+              "heat",
+              "heat_recency",
+              "followers",
+              "newest",
+              "price_asc",
+              "price_desc",
+              "recently_updated",
+              "quality"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "heat"
+          },
+          {
+            "description": "One-based page number, defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Results per page, defaults to 24, maximum 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 24
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/grailed.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search or browse Grailed active listings",
+        "tags": [
+          "grailed"
+        ]
+      }
+    },
+    "/grailed/seller": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Grailed seller's public profile plus a page of their current active listings (Grailed's own \"shop\" view of a seller). username is the seller's Grailed username, from a listing's own seller.username field or grailed.com/{username}. Listings only ever contains that seller's ACTIVE listings; use grailed-sold-listings with a designer/query filter for a broader sales-history lookup, since sold listings are not filterable by seller through this endpoint. An unknown username returns a typed not-found error.",
+        "operationId": "grailed-seller",
+        "parameters": [
+          {
+            "description": "Grailed username",
+            "in": "query",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "woodlandstepps"
+          },
+          {
+            "description": "One-based page number for the seller's listings, defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Listings per page, defaults to 24, maximum 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 24
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/grailed.sellerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Grailed seller's profile and active listings",
+        "tags": [
+          "grailed"
+        ]
+      }
+    },
+    "/grailed/seller-reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of a Grailed seller's individual buyer feedback entries (rating, note, feedback tags, and the listing each review was left for) -- reputation detail grailed-seller does not carry (grailed-seller only exposes the aggregate rating_average/rating_count). username is the seller's Grailed username, from a listing's own seller.username field or grailed.com/{username}. An unknown username returns a typed not-found error.",
+        "operationId": "grailed-seller-reviews",
+        "parameters": [
+          {
+            "description": "Grailed username",
+            "in": "query",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "woodlandstepps"
+          },
+          {
+            "description": "One-based page number, defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/grailed.sellerReviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Grailed seller's buyer feedback",
+        "tags": [
+          "grailed"
+        ]
+      }
+    },
+    "/grailed/similar-listings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the listings Grailed's own product page recommends as \"similar\" to one listing -- the same related-items shelf shown on grailed.com's own listing-detail page. id is the listing's numeric id, from a search, sold-listings, or collection result's own id field. An id for a listing that does not exist (deleted, sold and removed, or never valid) returns a typed not-found error.",
+        "operationId": "grailed-similar-listings",
+        "parameters": [
+          {
+            "description": "Listing id to find similar listings for",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 105379689
+          },
+          {
+            "description": "Results to return, defaults to 30, maximum 99",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 30
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/grailed.similarListingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get listings similar to a Grailed listing",
+        "tags": [
+          "grailed"
+        ]
+      }
+    },
+    "/grailed/sold-listings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Grailed's SOLD-listing index -- a separate dataset from active listings, carrying each item's final sale price and sale date. Same filter shape as grailed-search (q, designer, department, category, size, color, condition), but min_price/max_price filter the SOLD price, not the original asking price. Useful for sale-price-history/comparable-sales lookups (e.g. \"what did this designer/category actually sell for recently\"). A query with genuinely zero matches returns a well-formed empty result rather than an error.",
+        "operationId": "grailed-sold-listings",
+        "parameters": [
+          {
+            "description": "Free-text search query",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "gucci"
+          },
+          {
+            "description": "Designer/brand name filter, from grailed-designers' own designers[].name field",
+            "in": "query",
+            "name": "designer",
+            "type": "string",
+            "x-example": "Gucci"
+          },
+          {
+            "description": "Department filter",
+            "enum": [
+              "menswear",
+              "womenswear"
+            ],
+            "in": "query",
+            "name": "department",
+            "type": "string",
+            "x-example": "menswear"
+          },
+          {
+            "description": "Category facet filter, from grailed-categories' own categories[].value field",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "footwear"
+          },
+          {
+            "description": "Size facet filter, from grailed-categories' own sizes[].value field",
+            "in": "query",
+            "name": "size",
+            "type": "string",
+            "x-example": "9"
+          },
+          {
+            "description": "Color facet filter, from grailed-categories' own colors[].value field",
+            "in": "query",
+            "name": "color",
+            "type": "string",
+            "x-example": "white"
+          },
+          {
+            "description": "Condition filter",
+            "enum": [
+              "is_new",
+              "is_gently_used",
+              "is_used",
+              "is_worn",
+              "is_not_specified"
+            ],
+            "in": "query",
+            "name": "condition",
+            "type": "string",
+            "x-example": "is_used"
+          },
+          {
+            "description": "Minimum SOLD price (inclusive), in USD",
+            "in": "query",
+            "name": "min_price",
+            "type": "number",
+            "x-example": 100
+          },
+          {
+            "description": "Maximum SOLD price (inclusive), in USD",
+            "in": "query",
+            "name": "max_price",
+            "type": "number",
+            "x-example": 500
+          },
+          {
+            "description": "Sort order, defaults to recent",
+            "enum": [
+              "recent",
+              "price_asc",
+              "price_desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "recent"
+          },
+          {
+            "description": "One-based page number, defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Results per page, defaults to 24, maximum 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 24
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/grailed.soldListingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Grailed sold listings (sale price history)",
+        "tags": [
+          "grailed"
+        ]
+      }
+    },
+    "/grailed/suggest": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Grailed's own search-box typeahead suggestions for a partial query -- a flat list of suggested search phrases with a popularity score and live active-listing match count, no listing data. Pass a suggestion straight through to grailed-search/grailed-sold-listings' own q parameter. A query with no genuine matches returns a well-formed empty result rather than an error.",
+        "operationId": "grailed-suggest",
+        "parameters": [
+          {
+            "description": "Partial search query",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "guc"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/grailed.suggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Grailed search-box typeahead suggestions",
+        "tags": [
+          "grailed"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "grailed"
+    }
+  ]
+}

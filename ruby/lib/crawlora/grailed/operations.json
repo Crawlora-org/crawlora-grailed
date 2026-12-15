@@ -1,0 +1,756 @@
+{
+  "platform": "grailed",
+  "operationCount": 11,
+  "operationIds": [
+    "grailed-categories",
+    "grailed-collection",
+    "grailed-collections",
+    "grailed-designers",
+    "grailed-listing",
+    "grailed-search",
+    "grailed-seller",
+    "grailed-seller-reviews",
+    "grailed-similar-listings",
+    "grailed-sold-listings",
+    "grailed-suggest"
+  ],
+  "methods": {
+    "categories": "grailed-categories",
+    "collection": "grailed-collection",
+    "collections": "grailed-collections",
+    "designers": "grailed-designers",
+    "listing": "grailed-listing",
+    "search": "grailed-search",
+    "seller": "grailed-seller",
+    "seller_reviews": "grailed-seller-reviews",
+    "similar_listings": "grailed-similar-listings",
+    "sold_listings": "grailed-sold-listings",
+    "suggest": "grailed-suggest"
+  },
+  "operations": {
+    "grailed-categories": {
+      "id": "grailed-categories",
+      "method": "GET",
+      "path": "/grailed/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "grailed-collection": {
+      "id": "grailed-collection",
+      "method": "GET",
+      "path": "/grailed/collection",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Collection id, from grailed-collections' own collections[].id field",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "grailed-collections": {
+      "id": "grailed-collections",
+      "method": "GET",
+      "path": "/grailed/collections",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "grailed-designers": {
+      "id": "grailed-designers",
+      "method": "GET",
+      "path": "/grailed/designers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text designer name filter",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "gucci"
+        },
+        {
+          "description": "One-based page number, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Results per page, defaults to 24, maximum 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 24
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "grailed-listing": {
+      "id": "grailed-listing",
+      "method": "GET",
+      "path": "/grailed/listing",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Listing id, from a search or sold-listings result's own listings[].id field",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 105379689
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "grailed-search": {
+      "id": "grailed-search",
+      "method": "GET",
+      "path": "/grailed/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "designer",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "department",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "menswear",
+            "womenswear"
+          ]
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "is_new",
+            "is_gently_used",
+            "is_used",
+            "is_worn",
+            "is_not_specified"
+          ]
+        },
+        {
+          "name": "min_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "max_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "heat",
+            "heat_recency",
+            "followers",
+            "newest",
+            "price_asc",
+            "price_desc",
+            "recently_updated",
+            "quality"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text search query",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "gucci"
+        },
+        {
+          "description": "Designer/brand name filter, from grailed-designers' own designers[].name field",
+          "in": "query",
+          "name": "designer",
+          "type": "string",
+          "x-example": "Gucci"
+        },
+        {
+          "description": "Department filter",
+          "enum": [
+            "menswear",
+            "womenswear"
+          ],
+          "in": "query",
+          "name": "department",
+          "type": "string",
+          "x-example": "menswear"
+        },
+        {
+          "description": "Category facet filter, from grailed-categories' own categories[].value field",
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "tops"
+        },
+        {
+          "description": "Size facet filter, from grailed-categories' own sizes[].value field",
+          "in": "query",
+          "name": "size",
+          "type": "string",
+          "x-example": "m"
+        },
+        {
+          "description": "Color facet filter, from grailed-categories' own colors[].value field",
+          "in": "query",
+          "name": "color",
+          "type": "string",
+          "x-example": "black"
+        },
+        {
+          "description": "Condition filter",
+          "enum": [
+            "is_new",
+            "is_gently_used",
+            "is_used",
+            "is_worn",
+            "is_not_specified"
+          ],
+          "in": "query",
+          "name": "condition",
+          "type": "string",
+          "x-example": "is_gently_used"
+        },
+        {
+          "description": "Minimum price (inclusive), in USD",
+          "in": "query",
+          "name": "min_price",
+          "type": "number",
+          "x-example": 50
+        },
+        {
+          "description": "Maximum price (inclusive), in USD",
+          "in": "query",
+          "name": "max_price",
+          "type": "number",
+          "x-example": 500
+        },
+        {
+          "description": "Sort order, defaults to heat",
+          "enum": [
+            "heat",
+            "heat_recency",
+            "followers",
+            "newest",
+            "price_asc",
+            "price_desc",
+            "recently_updated",
+            "quality"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "heat"
+        },
+        {
+          "description": "One-based page number, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Results per page, defaults to 24, maximum 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 24
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "grailed-seller": {
+      "id": "grailed-seller",
+      "method": "GET",
+      "path": "/grailed/seller",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "username",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Grailed username",
+          "in": "query",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "woodlandstepps"
+        },
+        {
+          "description": "One-based page number for the seller's listings, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Listings per page, defaults to 24, maximum 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 24
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "grailed-seller-reviews": {
+      "id": "grailed-seller-reviews",
+      "method": "GET",
+      "path": "/grailed/seller-reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "username",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Grailed username",
+          "in": "query",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "woodlandstepps"
+        },
+        {
+          "description": "One-based page number, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "grailed-similar-listings": {
+      "id": "grailed-similar-listings",
+      "method": "GET",
+      "path": "/grailed/similar-listings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Listing id to find similar listings for",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 105379689
+        },
+        {
+          "description": "Results to return, defaults to 30, maximum 99",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 30
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "grailed-sold-listings": {
+      "id": "grailed-sold-listings",
+      "method": "GET",
+      "path": "/grailed/sold-listings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "designer",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "department",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "menswear",
+            "womenswear"
+          ]
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "is_new",
+            "is_gently_used",
+            "is_used",
+            "is_worn",
+            "is_not_specified"
+          ]
+        },
+        {
+          "name": "min_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "max_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "recent",
+            "price_asc",
+            "price_desc"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text search query",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "gucci"
+        },
+        {
+          "description": "Designer/brand name filter, from grailed-designers' own designers[].name field",
+          "in": "query",
+          "name": "designer",
+          "type": "string",
+          "x-example": "Gucci"
+        },
+        {
+          "description": "Department filter",
+          "enum": [
+            "menswear",
+            "womenswear"
+          ],
+          "in": "query",
+          "name": "department",
+          "type": "string",
+          "x-example": "menswear"
+        },
+        {
+          "description": "Category facet filter, from grailed-categories' own categories[].value field",
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "footwear"
+        },
+        {
+          "description": "Size facet filter, from grailed-categories' own sizes[].value field",
+          "in": "query",
+          "name": "size",
+          "type": "string",
+          "x-example": "9"
+        },
+        {
+          "description": "Color facet filter, from grailed-categories' own colors[].value field",
+          "in": "query",
+          "name": "color",
+          "type": "string",
+          "x-example": "white"
+        },
+        {
+          "description": "Condition filter",
+          "enum": [
+            "is_new",
+            "is_gently_used",
+            "is_used",
+            "is_worn",
+            "is_not_specified"
+          ],
+          "in": "query",
+          "name": "condition",
+          "type": "string",
+          "x-example": "is_used"
+        },
+        {
+          "description": "Minimum SOLD price (inclusive), in USD",
+          "in": "query",
+          "name": "min_price",
+          "type": "number",
+          "x-example": 100
+        },
+        {
+          "description": "Maximum SOLD price (inclusive), in USD",
+          "in": "query",
+          "name": "max_price",
+          "type": "number",
+          "x-example": 500
+        },
+        {
+          "description": "Sort order, defaults to recent",
+          "enum": [
+            "recent",
+            "price_asc",
+            "price_desc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "recent"
+        },
+        {
+          "description": "One-based page number, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Results per page, defaults to 24, maximum 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 24
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "grailed-suggest": {
+      "id": "grailed-suggest",
+      "method": "GET",
+      "path": "/grailed/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Partial search query",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "guc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
